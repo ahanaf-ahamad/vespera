@@ -1,0 +1,1960 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Vespera — Rare Blue Sapphires</title>
+    <meta name="description" content="Vespera — Rare blue sapphires, yours. Interactive four-section fine-jewellery showcase." />
+    <meta property="og:title" content="Vespera" />
+    <meta property="og:description" content="Vespera — Rare blue sapphires, yours. Interactive four-section fine-jewellery showcase." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231d4ed8' d='M12 1l3 5-3 5-3-5zM12 13l3 5-3 5-3-5zM1 12l5-3 5 3-5 3zM13 12l5-3 5 3-5 3z'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --dark: #04070d;
+        --light: #eaecef;
+        --ink: #0b111e;
+        --accent: #1d4ed8;
+        --grey: #b9c0cf;
+        --gold: #556377;
+        --card-bg: #02050b;
+        --body-copy: #475569;
+        --s: 1;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background: var(--dark);
+        color: #fff;
+        font-family: 'Playfair Display', Georgia, serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        touch-action: none;
+      }
+
+      button, a {
+        font-family: inherit;
+      }
+
+      button:focus-visible,
+      a:focus-visible,
+      [role="button"]:focus-visible {
+        outline: 2px solid #3a74ff;
+        outline-offset: 3px;
+      }
+
+      /* Stage & Sections */
+      .stage {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        background: var(--dark);
+      }
+
+      .sec {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        will-change: transform;
+      }
+
+      .sec-0, .sec-2 {
+        background: var(--dark);
+        color: #fff;
+      }
+
+      .sec-1, .sec-3 {
+        background: var(--light);
+        color: var(--ink);
+      }
+
+      .frame {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1440px;
+        height: 900px;
+        transform-origin: 0 0;
+      }
+
+      body.mob .frame {
+        width: 390px;
+        height: 844px;
+      }
+
+      /* Top travelling layer */
+      .top {
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      /* Fixed Nav */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 0;
+        z-index: 9;
+        pointer-events: none;
+        opacity: 0;
+      }
+
+      .nav-logo {
+        position: absolute;
+        left: calc(46px * var(--s));
+        top: calc(46px * var(--s));
+        transform: translateY(-50%);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4em;
+        font-size: calc(31px * var(--s));
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        line-height: 1;
+        color: #fff;
+        text-decoration: none;
+        white-space: nowrap;
+        pointer-events: auto;
+      }
+
+      .nav-logo svg {
+        width: 0.85em;
+        height: 0.85em;
+        display: block;
+        flex-shrink: 0;
+      }
+
+      .nav-links {
+        position: absolute;
+        left: 50%;
+        top: calc(46px * var(--s));
+        transform: translate(-50%, -50%);
+        display: flex;
+        align-items: center;
+        gap: calc(58px * var(--s));
+        pointer-events: auto;
+      }
+
+      .nav-links a {
+        font-size: calc(20px * var(--s));
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        line-height: 1;
+        color: #fff;
+        text-decoration: none;
+        opacity: 0.82;
+        transition: opacity 0.25s ease;
+        white-space: nowrap;
+      }
+
+      .nav-links a:first-child,
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        opacity: 1;
+      }
+
+      .nav-actions {
+        position: absolute;
+        right: calc(46px * var(--s));
+        top: calc(46px * var(--s));
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        gap: calc(12px * var(--s));
+        pointer-events: auto;
+      }
+
+      .nav-icon-btn {
+        width: calc(40px * var(--s));
+        height: calc(40px * var(--s));
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        background: transparent;
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+        transition: background-color 0.25s ease, border-color 0.25s ease;
+      }
+
+      .nav-icon-btn:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: #fff;
+      }
+
+      .nav-icon-btn svg {
+        width: 46%;
+        height: 46%;
+        display: block;
+      }
+
+      body.mob .nav-logo {
+        left: calc(20px * var(--s));
+        top: calc(32px * var(--s));
+        font-size: calc(21px * var(--s));
+      }
+
+      body.mob .nav-actions {
+        right: calc(20px * var(--s));
+        top: calc(32px * var(--s));
+        gap: calc(8px * var(--s));
+      }
+
+      body.mob .nav-icon-btn {
+        width: calc(30px * var(--s));
+        height: calc(30px * var(--s));
+      }
+
+      body.mob .nav-links {
+        top: calc(70px * var(--s));
+        gap: calc(16px * var(--s));
+      }
+
+      body.mob .nav-links a {
+        font-size: calc(12px * var(--s));
+      }
+
+      /* Section 1 — Hero */
+      .hero-ghost {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        top: 128px;
+        margin: 0;
+        text-align: center;
+        font-size: 168px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        background: linear-gradient(180deg, #4f83ff 0%, #2563eb 45%, #1d4ed8 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        user-select: none;
+        opacity: 0;
+      }
+
+      body.mob .hero-ghost {
+        top: 258px;
+        font-size: 64px;
+      }
+
+      .hero-tag {
+        position: absolute;
+        left: 1371px;
+        top: 212px;
+        width: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        opacity: 0;
+      }
+
+      .hero-tag-line {
+        width: 1px;
+        height: 76px;
+        background: rgba(255, 255, 255, 0.8);
+      }
+
+      .hero-tag-text {
+        writing-mode: vertical-rl;
+        font-size: 13px;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.34em;
+        color: rgba(255, 255, 255, 0.85);
+        white-space: nowrap;
+        line-height: 12px;
+        margin: 0;
+      }
+
+      body.mob .hero-tag {
+        left: 366px;
+        top: 300px;
+        gap: 14px;
+      }
+
+      body.mob .hero-tag-line {
+        height: 46px;
+      }
+
+      body.mob .hero-tag-text {
+        font-size: 10px;
+        letter-spacing: 0.28em;
+      }
+
+      .hero-scroll {
+        position: absolute;
+        left: 57px;
+        top: 551px;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        background: transparent;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+        opacity: 0;
+        transition: background-color 0.25s ease, transform 0.25s ease;
+      }
+
+      .hero-scroll:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(2px);
+      }
+
+      .hero-scroll svg {
+        width: 22px;
+        height: 22px;
+        display: block;
+      }
+
+      body.mob .hero-scroll {
+        left: 20px;
+        top: 560px;
+        width: 46px;
+        height: 46px;
+      }
+
+      body.mob .hero-scroll svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .hero-cta {
+        position: absolute;
+        left: 622px;
+        top: 750px;
+        width: 196px;
+        height: 53px;
+        border-radius: 27px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        background: transparent;
+        color: #fff;
+        font-size: 19px;
+        font-weight: 400;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .hero-cta:hover {
+        background: #fff;
+        color: var(--dark);
+      }
+
+      body.mob .hero-cta {
+        left: 117px;
+        top: 700px;
+        width: 156px;
+        height: 46px;
+        font-size: 16px;
+      }
+
+      /* Travelling Ring 1 & Box Lip (Top Layer) */
+      .ring1 {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1000px;
+        height: 1000px;
+        transform-origin: 0 0;
+        will-change: transform;
+      }
+
+      .ring1-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+      }
+
+      .ring1-glow {
+        position: absolute;
+        left: 49.5%;
+        top: 39%;
+        width: 78%;
+        height: 78%;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(
+          ellipse at center,
+          rgba(37, 99, 235, 0.92) 0%,
+          rgba(29, 78, 216, 0.48) 45%,
+          rgba(23, 37, 84, 0.14) 72%,
+          transparent 100%
+        );
+        filter: blur(6px);
+        pointer-events: none;
+      }
+
+      .ring1-refl {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: translateY(30%) scaleY(-0.55);
+        opacity: 0.32;
+        filter: blur(1.5px);
+        -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 34%);
+        mask-image: linear-gradient(0deg, #000 0%, transparent 34%);
+        pointer-events: none;
+      }
+
+      .ring1-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .box-lip {
+        position: absolute;
+        left: 108px;
+        top: 24px;
+        width: 888px;
+        height: 888px;
+        clip-path: inset(57.6% 0 0 0);
+        -webkit-clip-path: inset(57.6% 0 0 0);
+        will-change: transform, opacity;
+        pointer-events: none;
+      }
+
+      body.mob .box-lip {
+        left: 121px;
+        top: 377px;
+        width: 340px;
+        height: 340px;
+      }
+
+      .ring2 {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1000px;
+        height: 1000px;
+        transform-origin: 0 0;
+        will-change: transform, opacity;
+        pointer-events: none;
+        display: none;
+      }
+
+      .ring2 img {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* Section 2 — Box + Headline + List */
+      .cat-list {
+        position: absolute;
+        left: 57px;
+        top: 196px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 17px;
+        font-weight: 400;
+        color: var(--ink);
+      }
+
+      .cat-row {
+        height: 58px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        will-change: transform, opacity;
+      }
+
+      .cat-label {
+        width: 200px;
+        white-space: nowrap;
+      }
+
+      .cat-rule {
+        width: 73px;
+        height: 1px;
+        background: rgba(7, 13, 28, 0.55);
+        flex-shrink: 0;
+      }
+
+      body.mob .cat-list {
+        left: 22px;
+        top: 404px;
+        font-size: 12px;
+      }
+
+      body.mob .cat-row {
+        height: 32px;
+      }
+
+      body.mob .cat-label {
+        width: auto;
+      }
+
+      body.mob .cat-rule {
+        display: none;
+      }
+
+      .ring-box {
+        position: absolute;
+        left: 108px;
+        top: 24px;
+        width: 888px;
+        height: 888px;
+        display: block;
+      }
+
+      body.mob .ring-box {
+        left: 121px;
+        top: 377px;
+        width: 340px;
+        height: 340px;
+      }
+
+      .headline {
+        position: absolute;
+        left: 858px;
+        top: 168px;
+        margin: 0;
+        font-size: 110px;
+        font-weight: 900;
+        line-height: 0.86;
+        letter-spacing: -0.018em;
+        transform-origin: 0 0;
+        transform: scaleY(1.18);
+        white-space: nowrap;
+        user-select: none;
+      }
+
+      body.mob .headline {
+        left: 22px;
+        top: 74px;
+        font-size: 60px;
+      }
+
+      .hl-line {
+        display: block;
+        color: var(--grey);
+      }
+
+      /* Section 3 — Product Cards */
+      .card {
+        position: absolute;
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 24px;
+        overflow: hidden;
+        will-change: transform, opacity;
+      }
+
+      .card-left {
+        left: 58px;
+        top: 40px;
+        width: 649px;
+        height: 820px;
+      }
+
+      .card-right {
+        left: 734px;
+        top: 40px;
+        width: 647px;
+        height: 820px;
+        cursor: pointer;
+      }
+
+      body.mob .card-left {
+        left: 16px;
+        top: 24px;
+        width: 358px;
+        height: 392px;
+      }
+
+      body.mob .card-right {
+        left: 16px;
+        top: 428px;
+        width: 358px;
+        height: 392px;
+      }
+
+      .card-title-block {
+        position: relative;
+        z-index: 2;
+        margin-top: 62px;
+        text-align: center;
+        pointer-events: none;
+      }
+
+      .card-title-block h3 {
+        margin: 0;
+        font-size: 56px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        line-height: 1.05;
+        color: #fff;
+      }
+
+      .card-subtitle {
+        margin: 22px 0 0;
+        font-size: 11px;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.5em;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      body.mob .card-title-block {
+        margin-top: 40px;
+      }
+
+      body.mob .card-title-block h3 {
+        font-size: 36px;
+      }
+
+      body.mob .card-subtitle {
+        margin-top: 12px;
+        font-size: 10px;
+        letter-spacing: 0.36em;
+      }
+
+      .card-photo {
+        position: absolute;
+        background-repeat: no-repeat;
+        background-size: 200% 200%;
+        -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
+        mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
+        pointer-events: none;
+        will-change: transform, opacity;
+      }
+
+      .card-photo-halo {
+        background-position: 0% 0%;
+      }
+
+      .card-photo-oval {
+        background-position: 100% 0%;
+      }
+
+      /* Section 4 — Hand + Copy */
+      .hand-wrap {
+        position: absolute;
+        left: -20px;
+        top: -40px;
+        width: 670.703125px;
+        height: 1010px;
+        transform-origin: 296.884765625px 1010px;
+        will-change: transform;
+      }
+
+      body.mob .hand-wrap {
+        left: -10px;
+        top: 360px;
+        width: 371.875px;
+        height: 560px;
+        transform-origin: 164.609375px 560px;
+      }
+
+      .hand-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .hand-ringed {
+        opacity: 0;
+      }
+
+      .copy-block {
+        position: absolute;
+        left: 820px;
+        top: 288px;
+        width: 420px;
+        color: var(--ink);
+      }
+
+      .copy-title {
+        margin: 0;
+        font-size: 72px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        line-height: 1;
+        will-change: transform, opacity;
+      }
+
+      .copy-body {
+        margin: 26px 0 0;
+        font-size: 17px;
+        font-weight: 400;
+        line-height: 1.62;
+        color: var(--body-copy);
+        will-change: transform, opacity;
+      }
+
+      .copy-buy {
+        margin-top: 34px;
+        width: 161px;
+        height: 50px;
+        border: none;
+        border-radius: 25px;
+        background: var(--gold);
+        color: #fff;
+        font-size: 17px;
+        font-weight: 400;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: filter 0.25s ease;
+        will-change: transform, opacity;
+      }
+
+      .copy-buy:hover {
+        filter: brightness(1.08);
+      }
+
+      .copy-rule {
+        position: absolute;
+        left: 820px;
+        top: 760px;
+        width: 438px;
+        height: 1px;
+        background: var(--ink);
+        will-change: transform, opacity;
+      }
+
+      .copy-credit {
+        position: absolute;
+        left: 820px;
+        top: 784px;
+        margin: 0;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.5;
+        color: var(--body-copy);
+        will-change: transform, opacity;
+      }
+
+      .copy-credit a {
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(11, 17, 30, 0.35);
+        transition: color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .copy-credit a:hover {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+      }
+
+      body.mob .copy-block {
+        left: 22px;
+        top: 58px;
+        width: 346px;
+      }
+
+      body.mob .copy-title {
+        font-size: 46px;
+      }
+
+      body.mob .copy-body {
+        margin-top: 14px;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      body.mob .copy-buy {
+        margin-top: 18px;
+        width: 130px;
+        height: 42px;
+        border-radius: 21px;
+        font-size: 15px;
+      }
+
+      body.mob .copy-rule {
+        left: 22px;
+        top: 356px;
+        width: 160px;
+      }
+
+      body.mob .copy-credit {
+        left: 22px;
+        top: 368px;
+        max-width: 160px;
+        font-size: 11px;
+        line-height: 1.45;
+      }
+
+      /* Interactive modal drawer (hidden unless user clicks Add to Cart / Buy now / Search / Account) */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        background: rgba(2, 6, 16, 0.72);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .overlay.open {
+        display: flex;
+      }
+
+      .overlay-card {
+        width: 100%;
+        max-width: 440px;
+        background: #070d1c;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        padding: 32px;
+        position: relative;
+      }
+
+      .overlay-close {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        background: transparent;
+        color: #fff;
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .overlay-kicker {
+        margin: 0 0 8px;
+        font-size: 11px;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.65);
+      }
+
+      .overlay-title {
+        margin: 0 0 12px;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+
+      .overlay-desc {
+        margin: 0 0 22px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .overlay-sizes {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+
+      .size-btn {
+        min-width: 44px;
+        height: 38px;
+        padding: 0 12px;
+        border-radius: 19px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: transparent;
+        color: #fff;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      }
+
+      .size-btn.active {
+        background: #fff;
+        color: var(--ink);
+        border-color: #fff;
+      }
+
+      .overlay-primary {
+        width: 100%;
+        height: 46px;
+        border: none;
+        border-radius: 23px;
+        background: var(--gold);
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        transition: filter 0.2s ease;
+      }
+
+      .overlay-primary:hover {
+        filter: brightness(1.08);
+      }
+
+      .overlay-input {
+        width: 100%;
+        height: 44px;
+        padding: 0 16px;
+        border-radius: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+        font-family: inherit;
+        font-size: 15px;
+        margin-bottom: 16px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage" id="stage">
+      <!-- Section 1: Hero -->
+      <section class="sec sec-0" id="sec0" aria-label="Vespera Hero">
+        <div class="frame" id="frame0">
+          <h1 class="hero-ghost" id="heroGhost">Sapphires</h1>
+
+          <div class="hero-tag" id="heroTag" aria-hidden="true">
+            <span class="hero-tag-line"></span>
+            <p class="hero-tag-text">Rare blue sapphires, yours</p>
+          </div>
+
+          <button
+            class="hero-scroll"
+            id="heroScroll"
+            type="button"
+            aria-label="Scroll to next section"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="4" x2="12" y2="19"></line>
+              <polyline points="6 13 12 19 18 13"></polyline>
+            </svg>
+          </button>
+
+          <button class="hero-cta" id="heroCta" type="button">Add to Cart</button>
+        </div>
+      </section>
+
+      <!-- Section 2: Ring Box + Headline -->
+      <section class="sec sec-1" id="sec1" aria-label="Brilliance in Blue">
+        <div class="frame" id="frame1">
+          <ul class="cat-list" id="catList">
+            <li class="cat-row"><span class="cat-label">Sapphire Pendants.</span><span class="cat-rule"></span></li>
+            <li class="cat-row"><span class="cat-label">Oval Solitaires.</span><span class="cat-rule"></span></li>
+            <li class="cat-row"><span class="cat-label">Engagement Settings.</span><span class="cat-rule"></span></li>
+            <li class="cat-row"><span class="cat-label">Tennis Bracelet.</span><span class="cat-rule"></span></li>
+            <li class="cat-row"><span class="cat-label">Halo Diamond Studs.</span><span class="cat-rule"></span></li>
+            <li class="cat-row"><span class="cat-label">Halo Pendant.</span><span class="cat-rule"></span></li>
+            <li class="cat-row"><span class="cat-label">Bridal Bands.</span><span class="cat-rule"></span></li>
+            <li class="cat-row"><span class="cat-label">Private Viewing Rooms.</span><span class="cat-rule"></span></li>
+            <li class="cat-row"><span class="cat-label">Gift Collections.</span><span class="cat-rule"></span></li>
+          </ul>
+
+          <img class="ring-box" id="ringBoxImg" alt="Open navy velvet Vespera ring box" referrerpolicy="no-referrer" />
+
+          <h2 class="headline" id="headline">
+            <span class="hl-line" data-line="0">BRILLI</span>
+            <span class="hl-line" data-line="1">ANCE</span>
+            <span class="hl-line" data-line="2">IN B</span>
+            <span class="hl-line" data-line="3"><span class="hl-accent">LUE</span><span class="hl-ink"> FOR</span></span>
+            <span class="hl-line" data-line="4">YOU.</span>
+          </h2>
+        </div>
+      </section>
+
+      <!-- Section 3: Product Cards -->
+      <section class="sec sec-2" id="sec2" aria-label="Sapphire Settings">
+        <div class="frame" id="frame2">
+          <article class="card card-left" id="cardLeft">
+            <div class="card-title-block" id="titleLeft">
+              <h3>Royal</h3>
+              <p class="card-subtitle">Halo Setting</p>
+            </div>
+            <div class="card-photo card-photo-halo" id="photoHalo"></div>
+          </article>
+
+          <article
+            class="card card-right"
+            id="cardRight"
+            role="button"
+            tabindex="0"
+            aria-label="Open the Oval Cut ring"
+          >
+            <div class="card-title-block" id="titleRight">
+              <h3>Oval Cut</h3>
+              <p class="card-subtitle">Oval Setting</p>
+            </div>
+            <div class="card-photo card-photo-oval" id="photoOval"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 4: Ring on Hand -->
+      <section class="sec sec-3" id="sec3" aria-label="Vespera Craftsmanship">
+        <div class="frame" id="frame3">
+          <div class="hand-wrap" id="handWrap">
+            <img class="hand-img" id="handBareImg" alt="Hand before ring placement" referrerpolicy="no-referrer" />
+            <img class="hand-img hand-ringed" id="handRingedImg" alt="Hand wearing Vespera oval sapphire ring" referrerpolicy="no-referrer" />
+          </div>
+
+          <div class="copy-block" id="copyBlock">
+            <h2 class="copy-title" id="copyTitle">Vespera</h2>
+            <p class="copy-body" id="copyBody">
+              A rare blue. A timeless design. Vespera brings together exceptional gemstones and masterly craftsmanship, creating fine jewellery for life's most meaningful moments, hand-set in platinum and made to last forever.
+            </p>
+            <button class="copy-buy" id="copyBuy" type="button">Buy now</button>
+          </div>
+
+          <div class="copy-rule" id="copyRule"></div>
+          <p class="copy-credit" id="copyCredit">
+            Made by Ahanaf Ahamad ·
+            <a href="https://github.com/ahanaf-ahamad" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Top travelling layer -->
+    <div class="top" aria-hidden="true">
+      <div class="frame" id="frameTop">
+        <div class="ring1" id="ring1">
+          <div class="ring1-inner" id="ring1Inner">
+            <div class="ring1-glow" id="ring1Glow"></div>
+            <img class="ring1-refl" id="ring1Refl" alt="" referrerpolicy="no-referrer" />
+            <img class="ring1-img" id="ring1Img" alt="" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+        <img class="box-lip" id="boxLip" alt="" referrerpolicy="no-referrer" />
+        <div class="ring2" id="ring2">
+          <img id="ring2Img" alt="" referrerpolicy="no-referrer" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Fixed Navigation -->
+    <nav class="nav" id="mainNav" aria-label="Primary Navigation">
+      <a class="nav-logo" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#fff" d="M12 1l3 5-3 5-3-5zM12 13l3 5-3 5-3-5zM1 12l5-3 5 3-5 3zM13 12l5-3 5 3-5 3z" />
+        </svg>
+        <span>Vespera</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Gemstones</a>
+        <a href="#">Journal</a>
+        <a href="#">About</a>
+        <a href="#">Care</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-icon-btn" id="searchBtn" type="button" aria-label="Search collection">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16" y1="16" x2="20" y2="20"></line>
+          </svg>
+        </button>
+        <button class="nav-icon-btn" id="userBtn" type="button" aria-label="Client account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Action Drawer / Modal (only opens on explicit button click) -->
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+      <div class="overlay-card" id="overlayCard">
+        <button class="overlay-close" id="overlayClose" type="button" aria-label="Close dialog">&times;</button>
+        <p class="overlay-kicker" id="overlayKicker"></p>
+        <h3 class="overlay-title" id="overlayTitle"></h3>
+        <p class="overlay-desc" id="overlayDesc"></p>
+        <div id="overlayBody"></div>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        'use strict';
+
+        // 1. Exact Higgsfield image proxy URLs
+        const imgUrl = (raw, w) =>
+          `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(raw)}&w=${w}&q=85`;
+
+        const ASSETS = {
+          ring: imgUrl(
+            'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261203_071306_db0908c5-9821-4167-acdf-c83d10a63c3b.png',
+            1600
+          ),
+          box: imgUrl(
+            'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261203_071309_48ab428b-3416-4c44-b14b-0cf58fcfcc3c.png',
+            1200
+          ),
+          oval: imgUrl(
+            'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261203_071344_adcfb36a-362a-4055-8277-1497721376cd.png',
+            1600
+          ),
+          hand: imgUrl(
+            'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261203_071347_bbfb938c-c447-4a02-9eb5-1a5c3faf6864.png',
+            1360
+          ),
+          handBare: imgUrl(
+            'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261203_072005_b65b9504-1e43-4aca-8734-403785619939.png',
+            1360
+          ),
+          cards: imgUrl(
+            'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261203_071159_67ccb5a0-ad81-4e9b-a597-00b76afd2120.png',
+            2048
+          ),
+        };
+
+        // DOM references
+        const root = document.documentElement;
+        const body = document.body;
+        const secs = [
+          document.getElementById('sec0'),
+          document.getElementById('sec1'),
+          document.getElementById('sec2'),
+          document.getElementById('sec3'),
+        ];
+        const frames = [
+          document.getElementById('frame0'),
+          document.getElementById('frame1'),
+          document.getElementById('frame2'),
+          document.getElementById('frame3'),
+          document.getElementById('frameTop'),
+        ];
+
+        const mainNav = document.getElementById('mainNav');
+        const heroGhost = document.getElementById('heroGhost');
+        const heroTag = document.getElementById('heroTag');
+        const heroScroll = document.getElementById('heroScroll');
+        const heroCta = document.getElementById('heroCta');
+
+        const ring1 = document.getElementById('ring1');
+        const ring1Inner = document.getElementById('ring1Inner');
+        const ring1Glow = document.getElementById('ring1Glow');
+        const ring1Refl = document.getElementById('ring1Refl');
+        const ring1Img = document.getElementById('ring1Img');
+        const boxLip = document.getElementById('boxLip');
+        const ring2 = document.getElementById('ring2');
+        const ring2Img = document.getElementById('ring2Img');
+
+        const ringBoxImg = document.getElementById('ringBoxImg');
+        const catRows = Array.from(document.querySelectorAll('#catList .cat-row'));
+        const hlLines = Array.from(document.querySelectorAll('#headline .hl-line'));
+        const hlAccentSpan = document.querySelector('#headline .hl-accent');
+        const hlInkSpan = document.querySelector('#headline .hl-ink');
+
+        const cardLeft = document.getElementById('cardLeft');
+        const cardRight = document.getElementById('cardRight');
+        const titleLeft = document.getElementById('titleLeft');
+        const titleRight = document.getElementById('titleRight');
+        const photoHalo = document.getElementById('photoHalo');
+        const photoOval = document.getElementById('photoOval');
+
+        const handWrap = document.getElementById('handWrap');
+        const handBareImg = document.getElementById('handBareImg');
+        const handRingedImg = document.getElementById('handRingedImg');
+        const copyTitle = document.getElementById('copyTitle');
+        const copyBody = document.getElementById('copyBody');
+        const copyBuy = document.getElementById('copyBuy');
+        const copyRule = document.getElementById('copyRule');
+        const copyCredit = document.getElementById('copyCredit');
+
+        const overlay = document.getElementById('overlay');
+        const overlayClose = document.getElementById('overlayClose');
+        const overlayKicker = document.getElementById('overlayKicker');
+        const overlayTitle = document.getElementById('overlayTitle');
+        const overlayDesc = document.getElementById('overlayDesc');
+        const overlayBody = document.getElementById('overlayBody');
+
+        // Assign asset URLs
+        ring1Img.src = ASSETS.ring;
+        ring1Refl.src = ASSETS.ring;
+        ringBoxImg.src = ASSETS.box;
+        boxLip.src = ASSETS.box;
+        ring2Img.src = ASSETS.oval;
+        handBareImg.src = ASSETS.handBare;
+        handRingedImg.src = ASSETS.hand;
+        photoHalo.style.backgroundImage = `url("${ASSETS.cards}")`;
+        photoOval.style.backgroundImage = `url("${ASSETS.cards}")`;
+
+        // Helpers & Math
+        const clamp = (v, min = 0, max = 1) => (v < min ? min : v > max ? max : v);
+        const lerp = (a, b, t) => a + (b - a) * t;
+        const sub = (u, a, b) => clamp((u - a) / (b - a));
+        const cubic = (t) => 1 - Math.pow(1 - t, 3);
+        const quad = (t) => 1 - Math.pow(1 - t, 2);
+        const expo = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+        const inout = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+        const RGB_GREY = [185, 192, 207]; // #b9c0cf
+        const RGB_INK = [11, 17, 30]; // #0b111e
+        const RGB_ACCENT = [29, 78, 216]; // #1d4ed8
+        const mixRgb = (c1, c2, t) => {
+          const r = Math.round(lerp(c1[0], c2[0], t));
+          const g = Math.round(lerp(c1[1], c2[1], t));
+          const b = Math.round(lerp(c1[2], c2[2], t));
+          return `rgb(${r},${g},${b})`;
+        };
+
+        // Scaling state
+        let vw = window.innerWidth;
+        let vh = window.innerHeight;
+        let isMob = false;
+        let W = 1440;
+        let H = 900;
+        let s = 1;
+        let ox = 0;
+        let oy = 0;
+
+        // Motion & Navigation state
+        const DURATIONS = [1900, 750, 500, 3450];
+        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let isReduced = reducedMotionQuery.matches;
+        reducedMotionQuery.addEventListener?.('change', (e) => {
+          isReduced = e.matches;
+        });
+
+        let pos = 0;
+        let introDone = false;
+        let isAnimating = false;
+        let currentInt = 0;
+        let lastStepStart = -Infinity;
+        let queuedDir = 0;
+        let cooldownTimer = null;
+
+        function computeMetrics() {
+          vw = window.innerWidth;
+          vh = window.innerHeight;
+          isMob = vw < 820 || vw < vh * 0.9;
+          body.classList.toggle('mob', isMob);
+
+          W = isMob ? 390 : 1440;
+          H = isMob ? 844 : 900;
+          s = Math.min(vw / W, vh / H);
+          ox = (vw - W * s) / 2;
+          oy = (vh - H * s) / 2;
+
+          root.style.setProperty('--s', String(s));
+
+          const frameTf = `translate(${ox}px, ${oy}px) scale(${s})`;
+          for (let i = 0; i < frames.length; i++) {
+            frames[i].style.transform = frameTf;
+          }
+        }
+
+        function render(p) {
+          const uA = clamp(p);
+          const uB = clamp(p - 1);
+          const uC = clamp(p - 2);
+          const uD = clamp(p - 3);
+
+          const a = cubic(sub(uA, 0, 0.63));
+          const b = cubic(uB);
+          const c = expo(uC);
+          const d = quad(sub(uD, 0, 0.52));
+
+          const Y = [
+            -vh * a,
+            vh * (1 - a) - vh * b,
+            vh * (1 - b) - vh * d,
+            vh * (1 - d),
+          ];
+
+          for (let i = 0; i < 4; i++) {
+            secs[i].style.transform = `translate3d(0, ${Y[i]}px, 0)`;
+            secs[i].style.visibility = Math.abs(Y[i]) >= vh ? 'hidden' : 'visible';
+          }
+
+          // Fixed nav visibility
+          if (introDone || p > 0) {
+            let navOp = 1;
+            if (p <= 1) navOp = 1 - sub(uA, 0, 0.25);
+            else if (p <= 2) navOp = 0;
+            else if (p <= 3) navOp = c;
+            else navOp = 1 - sub(uD, 0, 0.20);
+            mainNav.style.opacity = String(navOp);
+            mainNav.style.pointerEvents = navOp > 0.05 ? 'auto' : 'none';
+          }
+
+          // Section 1 + Segment A: Ring 1 & Box Lip
+          const r = cubic(sub(uA, 0.03, 0.66));
+          if (p < 2) {
+            ring1.style.display = 'block';
+            const heroSx = isMob ? 192 : 718;
+            const heroSy = isMob ? 420 : 470;
+            const heroW = isMob ? 347 : 809;
+
+            const boxX = isMob ? 121 : 108;
+            const boxY = isMob ? 377 : 24;
+            const boxW = isMob ? 340 : 888;
+
+            const boxSx = boxX + (1020 / 2048) * boxW;
+            const boxSy = boxY + (1059 / 2048) * boxW + Y[1] / s;
+            const boxRingW = (boxW * 721) / 1772;
+
+            const sx1 = lerp(heroSx, boxSx, r);
+            const sy1 = lerp(heroSy, boxSy, r);
+            const w1 = lerp(heroW, boxRingW, r);
+
+            const tx1 = sx1 - (1013 / 2048) * w1;
+            const ty1 = sy1 - (800 / 2048) * w1;
+
+            ring1.style.transform = `translate3d(${tx1}px, ${ty1}px, 0) scale(${w1 / 1000})`;
+
+            if (introDone || p > 0) {
+              ring1Glow.style.opacity = String(1 - 0.5 * r);
+            }
+            ring1Refl.style.opacity = String(0.32 * (1 - sub(r, 0, 1 / 3)));
+
+            const lipOp = sub(r, 0.8, 0.97);
+            boxLip.style.display = lipOp > 0 ? 'block' : 'none';
+            boxLip.style.opacity = String(lipOp);
+            boxLip.style.transform = `translate3d(0, ${Y[1] / s}px, 0)`;
+          } else {
+            ring1.style.display = 'none';
+            boxLip.style.display = 'none';
+          }
+
+          // Section 2 Headline & Category List
+          const hlOp = sub(uA, 0.57, 0.60);
+          for (let i = 0; i < hlLines.length; i++) {
+            const lineEl = hlLines[i];
+            lineEl.style.opacity = String(hlOp);
+            const fillT = sub(uA, 0.60 + 0.06 * i, 0.76 + 0.06 * i);
+            if (i === 2) {
+              lineEl.style.color = mixRgb(RGB_GREY, RGB_ACCENT, fillT);
+            } else if (i === 3) {
+              hlAccentSpan.style.color = mixRgb(RGB_GREY, RGB_ACCENT, fillT);
+              hlInkSpan.style.color = mixRgb(RGB_GREY, RGB_INK, fillT);
+            } else {
+              lineEl.style.color = mixRgb(RGB_GREY, RGB_INK, fillT);
+            }
+          }
+
+          for (let i = 0; i < catRows.length; i++) {
+            const tRow = cubic(sub(uA, 0.66 + 0.02 * i, 0.84 + 0.02 * i));
+            catRows[i].style.opacity = String(tRow);
+            catRows[i].style.transform = `translate3d(0, ${(1 - tRow) * 14}px, 0)`;
+          }
+
+          // Section 3 Cards & Segment C Open Card
+          const leftCardX = isMob ? 16 : 58;
+          const leftCardW = isMob ? 358 : 649;
+          cardLeft.style.transform = `translate3d(${-(leftCardX + leftCardW + 40) * c}px, 0, 0)`;
+          cardLeft.style.opacity = String(1 - c);
+
+          // Left card photo placement (halo stone at 516, 644 in 1024 cell)
+          const leftCardH = isMob ? 392 : 820;
+          photoHalo.style.width = `${leftCardW}px`;
+          photoHalo.style.height = `${leftCardW}px`;
+          photoHalo.style.left = `${leftCardW * 0.5 - leftCardW * (516 / 1024)}px`;
+          photoHalo.style.top = `${leftCardH * 0.6 - leftCardW * (644 / 1024)}px`;
+
+          // Right card morph to full viewport
+          const rx0 = isMob ? 16 : 734;
+          const ry0 = isMob ? 428 : 40;
+          const rw0 = isMob ? 358 : 647;
+          const rh0 = isMob ? 392 : 820;
+
+          const rx = lerp(rx0, -ox / s, c);
+          const ry = lerp(ry0, -oy / s, c);
+          const rw = lerp(rw0, vw / s, c);
+          const rh = lerp(rh0, vh / s, c);
+
+          cardRight.style.left = `${rx}px`;
+          cardRight.style.top = `${ry}px`;
+          cardRight.style.width = `${rw}px`;
+          cardRight.style.height = `${rh}px`;
+          cardRight.style.borderRadius = `${24 * (1 - c)}px`;
+          cardRight.style.borderColor = `rgba(255, 255, 255, ${0.2 * (1 - c)})`;
+          cardRight.style.cursor = Math.abs(p - 2) < 0.001 ? 'pointer' : 'default';
+
+          const cardTitleOp = 1 - clamp(1.6 * c);
+          titleLeft.style.opacity = String(cardTitleOp);
+          titleRight.style.opacity = String(cardTitleOp);
+
+          // Oval card photo grows & centres its stone; disappears at start of D
+          const openPhotoW = isMob ? 430 : 1000;
+          const photoW = lerp(rw0, openPhotoW, c);
+          const openStoneX = isMob ? 195 : 720;
+          const openStoneY = isMob ? 440 : 470;
+          const stoneFrameX = lerp(rx0 + rw0 * 0.5, openStoneX, c);
+          const stoneFrameY = lerp(ry0 + rh0 * 0.6, openStoneY, c);
+
+          photoOval.style.width = `${photoW}px`;
+          photoOval.style.height = `${photoW}px`;
+          photoOval.style.left = `${stoneFrameX - rx - photoW * (490 / 1024)}px`;
+          photoOval.style.top = `${stoneFrameY - ry - photoW * (618 / 1024)}px`;
+          photoOval.style.opacity = String(1 - sub(uD, 0, 0.03));
+
+          // Section 4 Hand & Segment D Ring 2 Descent
+          const handBaseH = isMob ? 560 : 1010;
+          const handBaseScale = handBaseH / 2048;
+          const handFinalX = isMob ? -10 : -20;
+          const handFinalY = isMob ? 360 : -40;
+          const armOriginX = 602 * handBaseScale;
+          const centerShiftX = W / 2 - (handFinalX + armOriginX);
+
+          const rHand = cubic(sub(uD, 0.06, 0.50));
+          const riseY = (1 - rHand) * (isMob ? 260 : 360);
+          const e = inout(sub(uD, 0.64, 0.86));
+          const curScale = lerp(0.8, 1.0, e);
+          const curShiftX = (1 - e) * centerShiftX;
+
+          handWrap.style.transform = `translate3d(${curShiftX}px, ${riseY}px, 0) scale(${curScale})`;
+
+          const land = sub(uD, 0.50, 0.56);
+          handRingedImg.style.opacity = String(land);
+
+          // Ring 2 (oval cut-out) flying from opened card to hand ring finger
+          if (p >= 3) {
+            const ring2Op = Math.min(sub(uD, 0, 0.025), 1 - land);
+            if (ring2Op > 0) {
+              ring2.style.display = 'block';
+              ring2.style.opacity = String(ring2Op);
+
+              const w2Start = openPhotoW * (1352 / 1732);
+              const w2End = handBaseH * 0.8 * (80 / 700);
+
+              const startSx = openStoneX;
+              const startSy = openStoneY + Y[2] / s;
+
+              const dxHand = 856 * handBaseScale - armOriginX;
+              const dyHand = 782 * handBaseScale - handBaseH;
+              const handStoneX = handFinalX + armOriginX + curShiftX + dxHand * curScale;
+              const handStoneY = handFinalY + handBaseH + riseY + dyHand * curScale + Y[3] / s;
+
+              const tFly = cubic(sub(uD, 0, 0.52));
+              const sx2 = lerp(startSx, handStoneX, tFly);
+              const sy2 = lerp(startSy, handStoneY, tFly);
+              const w2 = lerp(w2Start, w2End, tFly);
+
+              const tx2 = sx2 - (1016 / 2048) * w2;
+              const ty2 = sy2 - (997 / 2048) * w2;
+              ring2.style.transform = `translate3d(${tx2}px, ${ty2}px, 0) scale(${w2 / 1000})`;
+            } else {
+              ring2.style.display = 'none';
+            }
+          } else {
+            ring2.style.display = 'none';
+          }
+
+          // Section 4 Copy Stagger
+          const cp0 = cubic(sub(uD, 0.80, 0.92));
+          const cp1 = cubic(sub(uD, 0.83, 0.95));
+          const cp2 = cubic(sub(uD, 0.86, 0.98));
+          const cp3 = cubic(sub(uD, 0.88, 1.00));
+
+          copyTitle.style.opacity = String(cp0);
+          copyTitle.style.transform = `translate3d(0, ${(1 - cp0) * 24}px, 0)`;
+
+          copyBody.style.opacity = String(cp1);
+          copyBody.style.transform = `translate3d(0, ${(1 - cp1) * 24}px, 0)`;
+
+          copyBuy.style.opacity = String(cp2);
+          copyBuy.style.transform = `translate3d(0, ${(1 - cp2) * 24}px, 0)`;
+
+          copyRule.style.opacity = String(cp3);
+          copyRule.style.transform = `translate3d(0, ${(1 - cp3) * 24}px, 0)`;
+
+          copyCredit.style.opacity = String(cp3);
+          copyCredit.style.transform = `translate3d(0, ${(1 - cp3) * 24}px, 0)`;
+        }
+
+        // Step runner
+        function consumeQueue() {
+          if (isAnimating || queuedDir === 0) return;
+          const now = performance.now();
+          const remaining = 1100 - (now - lastStepStart);
+          if (remaining > 0) {
+            clearTimeout(cooldownTimer);
+            cooldownTimer = setTimeout(() => {
+              if (!isAnimating && queuedDir !== 0) {
+                const d = queuedDir;
+                queuedDir = 0;
+                startStep(d);
+              }
+            }, remaining);
+            return;
+          }
+          const d = queuedDir;
+          queuedDir = 0;
+          startStep(d);
+        }
+
+        function startStep(dir) {
+          const target = clamp(currentInt + dir, 0, 4);
+          if (target === currentInt) return;
+
+          const segIdx = Math.min(currentInt, target);
+          const duration = DURATIONS[segIdx];
+          const fromPos = pos;
+
+          lastStepStart = performance.now();
+          currentInt = target;
+
+          if (isReduced) {
+            pos = target;
+            render(pos);
+            consumeQueue();
+            return;
+          }
+
+          isAnimating = true;
+          const t0 = lastStepStart;
+
+          function tick(now) {
+            const elapsed = now - t0;
+            const t = clamp(elapsed / duration);
+            pos = lerp(fromPos, target, t);
+            render(pos);
+
+            if (t < 1) {
+              requestAnimationFrame(tick);
+            } else {
+              pos = target;
+              render(pos);
+              isAnimating = false;
+              consumeQueue();
+            }
+          }
+
+          requestAnimationFrame(tick);
+        }
+
+        function requestStep(dir) {
+          if (!introDone || overlay.classList.contains('open')) return;
+          const now = performance.now();
+          const inCooldown = now - lastStepStart < 1100;
+
+          if (isAnimating || inCooldown) {
+            queuedDir = dir;
+            if (!isAnimating && inCooldown) {
+              clearTimeout(cooldownTimer);
+              cooldownTimer = setTimeout(() => {
+                if (!isAnimating && queuedDir !== 0) {
+                  const d = queuedDir;
+                  queuedDir = 0;
+                  startStep(d);
+                }
+              }, Math.max(0, 1100 - (performance.now() - lastStepStart)));
+            }
+            return;
+          }
+
+          const target = clamp(currentInt + dir, 0, 4);
+          if (target === currentInt) return;
+          startStep(dir);
+        }
+
+        // Input: Wheel
+        let wheelArmed = true;
+        let prevWheelAbs = 0;
+        let wheelIdleTimer = null;
+
+        window.addEventListener(
+          'wheel',
+          (e) => {
+            e.preventDefault();
+            if (!introDone || overlay.classList.contains('open')) return;
+
+            let dy = e.deltaY;
+            if (e.deltaMode === 1) dy *= 16;
+            else if (e.deltaMode === 2) dy *= window.innerHeight;
+            const absDelta = Math.abs(dy);
+
+            clearTimeout(wheelIdleTimer);
+            wheelIdleTimer = setTimeout(() => {
+              wheelArmed = true;
+              prevWheelAbs = 0;
+            }, 300);
+
+            if (
+              !wheelArmed &&
+              absDelta >= 20 &&
+              prevWheelAbs > 0 &&
+              absDelta > 1.8 * prevWheelAbs &&
+              performance.now() - lastStepStart >= 600
+            ) {
+              wheelArmed = true;
+            }
+
+            if (wheelArmed && absDelta > 4) {
+              wheelArmed = false;
+              requestStep(dy > 0 ? 1 : -1);
+            }
+
+            prevWheelAbs = absDelta;
+          },
+          { passive: false }
+        );
+
+        // Input: Touch
+        let touchStartY = 0;
+        window.addEventListener(
+          'touchstart',
+          (e) => {
+            if (e.touches.length > 0) {
+              touchStartY = e.touches[0].clientY;
+            }
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          'touchmove',
+          (e) => {
+            if (!overlay.classList.contains('open')) {
+              e.preventDefault();
+            }
+          },
+          { passive: false }
+        );
+
+        window.addEventListener(
+          'touchend',
+          (e) => {
+            if (!introDone || overlay.classList.contains('open')) return;
+            if (e.changedTouches.length > 0) {
+              const dy = touchStartY - e.changedTouches[0].clientY;
+              if (Math.abs(dy) > 40) {
+                requestStep(dy > 0 ? 1 : -1);
+              }
+            }
+          },
+          { passive: true }
+        );
+
+        // Input: Keyboard
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && overlay.classList.contains('open')) {
+            closeOverlay();
+            return;
+          }
+          if (!introDone || overlay.classList.contains('open')) return;
+
+          if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ' || e.code === 'Space') {
+            e.preventDefault();
+            requestStep(1);
+          } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+            e.preventDefault();
+            requestStep(-1);
+          }
+        });
+
+        // Interactive triggers
+        heroScroll.addEventListener('click', () => {
+          if (!introDone || currentInt !== 0 || isAnimating) return;
+          requestStep(1);
+        });
+
+        function openOvalCard() {
+          if (!introDone || currentInt !== 2 || isAnimating || Math.abs(pos - 2) > 0.001) return;
+          requestStep(1);
+        }
+
+        cardRight.addEventListener('click', openOvalCard);
+        cardRight.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            openOvalCard();
+          }
+        });
+
+        // Prevent hash links from jumping
+        document.querySelectorAll('a[href="#"]').forEach((link) => {
+          link.addEventListener('click', (e) => e.preventDefault());
+        });
+
+        // Clean interactive modal handlers for Buy/Cart/Search/Account
+        let selectedSize = '6';
+        let bagCount = 0;
+
+        function openOverlay(mode) {
+          overlayBody.innerHTML = '';
+          if (mode === 'cart' || mode === 'buy') {
+            overlayKicker.textContent = 'Oval Setting · 2.40 ct Ceylon Sapphire';
+            overlayTitle.textContent = mode === 'buy' ? 'Acquire Oval Cut' : 'Your Selection';
+            overlayDesc.textContent =
+              'Hand-set in solid platinum with pavé diamond shoulders. Complimentary insured courier delivery and bespoke sizing.';
+
+            const sizesWrap = document.createElement('div');
+            sizesWrap.className = 'overlay-sizes';
+            ['5', '5.5', '6', '6.5', '7', '7.5'].forEach((sz) => {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'size-btn' + (sz === selectedSize ? ' active' : '');
+              b.textContent = `US ${sz}`;
+              b.addEventListener('click', () => {
+                selectedSize = sz;
+                sizesWrap.querySelectorAll('.size-btn').forEach((el) => el.classList.remove('active'));
+                b.classList.add('active');
+              });
+              sizesWrap.appendChild(b);
+            });
+            overlayBody.appendChild(sizesWrap);
+
+            const confirmBtn = document.createElement('button');
+            confirmBtn.type = 'button';
+            confirmBtn.className = 'overlay-primary';
+            confirmBtn.textContent = mode === 'buy' ? 'Reserve Piece' : 'Confirm Addition to Bag';
+            confirmBtn.addEventListener('click', () => {
+              bagCount += 1;
+              overlayDesc.textContent = `Reserved in US ${selectedSize} (${bagCount} item${bagCount > 1 ? 's' : ''} in your private bag). A Vespera concierge will coordinate private viewing and sizing.`;
+              confirmBtn.textContent = 'Reserved';
+            });
+            overlayBody.appendChild(confirmBtn);
+          } else if (mode === 'search') {
+            overlayKicker.textContent = 'Vespera Archive';
+            overlayTitle.textContent = 'Search Gemstones';
+            overlayDesc.textContent = 'Explore Ceylon oval solitaires, diamond halo settings, and bridal bands.';
+            const input = document.createElement('input');
+            input.type = 'search';
+            input.className = 'overlay-input';
+            input.placeholder = 'Search by cut, carat, or setting…';
+            overlayBody.appendChild(input);
+            const goBtn = document.createElement('button');
+            goBtn.type = 'button';
+            goBtn.className = 'overlay-primary';
+            goBtn.textContent = 'View Oval Cut Collection';
+            goBtn.addEventListener('click', () => {
+              closeOverlay();
+              if (introDone && currentInt < 2) {
+                pos = 2;
+                currentInt = 2;
+                render(pos);
+              }
+            });
+            overlayBody.appendChild(goBtn);
+            setTimeout(() => input.focus(), 50);
+          } else if (mode === 'user') {
+            overlayKicker.textContent = 'Private Atelier';
+            overlayTitle.textContent = 'Client Concierge';
+            overlayDesc.textContent =
+              'Schedule a private viewing room appointment or review certificate provenance for your Vespera gemstone.';
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'overlay-primary';
+            btn.textContent = 'Request Private Viewing';
+            btn.addEventListener('click', () => {
+              overlayDesc.textContent =
+                'Your private viewing request has been noted. Our Geneva and New York salons respond within two hours.';
+              btn.textContent = 'Request Noted';
+            });
+            overlayBody.appendChild(btn);
+          }
+          overlay.classList.add('open');
+        }
+
+        function closeOverlay() {
+          overlay.classList.remove('open');
+        }
+
+        heroCta.addEventListener('click', () => openOverlay('cart'));
+        copyBuy.addEventListener('click', () => openOverlay('buy'));
+        document.getElementById('searchBtn').addEventListener('click', () => openOverlay('search'));
+        document.getElementById('userBtn').addEventListener('click', () => openOverlay('user'));
+        overlayClose.addEventListener('click', closeOverlay);
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) closeOverlay();
+        });
+
+        // Load Intro (Web Animations API)
+        function finishIntroImmediately() {
+          mainNav.style.opacity = '1';
+          mainNav.style.pointerEvents = 'auto';
+          heroTag.style.opacity = '1';
+          heroScroll.style.opacity = '1';
+          heroCta.style.opacity = '1';
+          heroGhost.style.opacity = '1';
+          ring1Inner.style.opacity = '1';
+          ring1Inner.style.transform = '';
+          ring1Inner.style.filter = '';
+          ring1Glow.style.opacity = '1';
+          ring1Glow.style.transform = 'translate(-50%, -50%)';
+          introDone = true;
+          render(pos);
+        }
+
+        function playIntro() {
+          if (isReduced) {
+            finishIntroImmediately();
+            return;
+          }
+
+          const anims = [
+            mainNav.animate([{ opacity: 0 }, { opacity: 1 }], {
+              duration: 320,
+              delay: 60,
+              easing: 'ease-out',
+              fill: 'both',
+            }),
+            heroTag.animate([{ opacity: 0 }, { opacity: 1 }], {
+              duration: 320,
+              delay: 100,
+              easing: 'ease-out',
+              fill: 'both',
+            }),
+            heroScroll.animate([{ opacity: 0 }, { opacity: 1 }], {
+              duration: 320,
+              delay: 140,
+              easing: 'ease-out',
+              fill: 'both',
+            }),
+            heroCta.animate([{ opacity: 0 }, { opacity: 1 }], {
+              duration: 320,
+              delay: 180,
+              easing: 'ease-out',
+              fill: 'both',
+            }),
+            ring1Inner.animate([{ opacity: 0 }, { opacity: 1 }], {
+              duration: 170,
+              delay: 450,
+              easing: 'linear',
+              fill: 'both',
+            }),
+            ring1Inner.animate(
+              [
+                { transform: 'translateY(8.5%)', filter: 'brightness(0.6)' },
+                { transform: 'translateY(0)', filter: 'brightness(1)' },
+              ],
+              {
+                duration: 620,
+                delay: 600,
+                easing: 'cubic-bezier(.33, 1, .68, 1)',
+                fill: 'both',
+              }
+            ),
+            ring1Glow.animate(
+              [
+                { opacity: 0, transform: 'translate(-50%, -50%) scale(0.85)' },
+                { opacity: 1, transform: 'translate(-50%, -50%) scale(1)' },
+              ],
+              {
+                duration: 780,
+                delay: 450,
+                easing: 'cubic-bezier(.33, 1, .68, 1)',
+                fill: 'both',
+              }
+            ),
+            heroGhost.animate([{ opacity: 0 }, { opacity: 1 }], {
+              duration: 600,
+              delay: 550,
+              easing: 'ease-out',
+              fill: 'both',
+            }),
+          ];
+
+          let settled = false;
+          const finalize = () => {
+            if (settled) return;
+            settled = true;
+            for (let i = 0; i < anims.length; i++) {
+              try {
+                anims[i].commitStyles();
+              } catch (_) {}
+              anims[i].cancel();
+            }
+            finishIntroImmediately();
+          };
+
+          const failsafe = setTimeout(finalize, 2500);
+          Promise.all(anims.map((a) => a.finished.catch(() => {}))).then(() => {
+            clearTimeout(failsafe);
+            finalize();
+          });
+        }
+
+        // Wait for fonts & critical images (max 4s) before starting intro
+        function waitForAssets() {
+          const timeout = new Promise((res) => setTimeout(res, 4000));
+          const fontsReady = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+          const imgs = [ring1Img, ringBoxImg, handBareImg, handRingedImg, ring2Img];
+          const imgReady = Promise.all(
+            imgs.map((img) =>
+              img.decode
+                ? img.decode().catch(() => {})
+                : new Promise((res) => {
+                    if (img.complete) res();
+                    else {
+                      img.onload = res;
+                      img.onerror = res;
+                    }
+                  })
+            )
+          );
+          const cardsReady = new Promise((res) => {
+            const probe = new Image();
+            probe.referrerPolicy = 'no-referrer';
+            probe.onload = res;
+            probe.onerror = res;
+            probe.src = ASSETS.cards;
+          });
+
+          return Promise.race([Promise.all([fontsReady, imgReady, cardsReady]), timeout]);
+        }
+
+        // Boot
+        computeMetrics();
+        render(0);
+        window.addEventListener('resize', () => {
+          computeMetrics();
+          render(pos);
+        });
+
+        waitForAssets().then(playIntro);
+      })();
+    </script>
+  </body>
+</html>
